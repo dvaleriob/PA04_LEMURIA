@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+  <defs><linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0d1b2a"/><stop offset="100%" stop-color="#1b2d45"/></linearGradient></defs>
+  <circle cx="60" cy="60" r="56" fill="url(#bg1)" stroke="#00ff88" stroke-width="2"/>
+  <circle cx="60" cy="45" r="18" fill="#2a4a6a" stroke="#00ff88" stroke-width="1"/>
+  <ellipse cx="60" cy="85" rx="25" ry="15" fill="#1a2a3a" stroke="#00ff88" stroke-width="0.5"/>
+  <text x="60" y="115" font-family="Arial" font-size="7" fill="#00ff88" text-anchor="middle">INVESTIGADOR</text>
+</svg>

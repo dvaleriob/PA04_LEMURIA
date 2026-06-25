@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ancient Aliens - Evidencia Bíblica de Contacto Extraterrestre</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Rajdhani', sans-serif;
+  background: #0a0a0f;
+  color: #c8d6e5;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(0, 255, 136, 0.03) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(0, 100, 255, 0.03) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(255, 0, 200, 0.02) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.stars {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.star {
+  position: absolute;
+  width: 2px; height: 2px;
+  background: #fff;
+  border-radius: 50%;
+  animation: twinkle var(--duration) ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  0% { opacity: 0.2; transform: scale(0.8); }
+  100% { opacity: 1; transform: scale(1.2); }
+}
+
+.scanline {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: repeating-linear-gradient(
+    0deg, transparent, transparent 2px,
+    rgba(0, 255, 136, 0.015) 2px, rgba(0, 255, 136, 0.015) 4px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+/* NAV */
+.nav {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-bottom: 40px;
+  background: rgba(10, 15, 25, 0.9);
+  border: 1px solid rgba(0, 255, 136, 0.15);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.nav-btn {
+  font-family: 'Orbitron', monospace;
+  font-size: 0.85em;
+  padding: 14px 32px;
+  background: transparent;
+  border: none;
+  color: #6b7c93;
+  cursor: pointer;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: all 0.3s;
+  position: relative;
+}
+
+.nav-btn:hover { color: #00ff88; background: rgba(0, 255, 136, 0.05); }
+
+.nav-btn.active {
+  color: #00ff88;
+  background: rgba(0, 255, 136, 0.1);
+  box-shadow: inset 0 -2px 0 #00ff88;
+}
+
+.page { display: none; }
+.page.active { display: block; }
+
+.header {
+  text-align: center;
+  margin-bottom: 50px;
+  position: relative;
+}
+
+.header-img {
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 255, 136, 0.2);
+  margin-bottom: 25px;
+  box-shadow: 0 0 40px rgba(0, 255, 136, 0.08);
+}
+
+.ufo-icon {
+  font-size: 60px;
+  display: block;
+  margin-bottom: 10px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-10px) rotate(2deg); }
+}
+
+h1 {
+  font-family: 'Orbitron', monospace;
+  font-size: 2.2em;
+  font-weight: 900;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #00ff88, #00d4ff, #a855f7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 4px;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  font-size: 1.1em;
+  color: #6b7c93;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.glow-line {
+  width: 200px; height: 2px;
+  margin: 20px auto;
+  background: linear-gradient(90deg, transparent, #00ff88, transparent);
+  box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+}
+
+.content-section {
+  background: rgba(10, 15, 25, 0.85);
+  border: 1px solid rgba(0, 255, 136, 0.15);
+  border-radius: 12px;
+  padding: 30px;
+  margin-bottom: 30px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 30px rgba(0, 255, 136, 0.05), inset 0 0 30px rgba(0, 0, 0, 0.3);
+  transition: border-color 0.3s;
+}
+
+.content-section:hover {
+  border-color: rgba(0, 255, 136, 0.35);
+}
+
+.source-note {
+  background: rgba(0, 255, 136, 0.05);
+  border-left: 3px solid #00ff88;
+  padding: 12px 18px;
+  border-radius: 0 8px 8px 0;
+  margin-bottom: 20px;
+  font-size: 0.9em;
+  color: #6b7c93;
+}
+
+.source-note a {
+  color: #00d4ff;
+  text-decoration: none;
+}
+
+.source-note a:hover { text-decoration: underline; }
+
+h2 {
+  font-family: 'Orbitron', monospace;
+  font-size: 1.3em;
+  color: #00ff88;
+  margin-bottom: 15px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.content-section p {
+  line-height: 1.8;
+  font-size: 1.1em;
+  color: #a0b4c8;
+  margin-bottom: 15px;
+}
+
+.content-section p:last-child { margin-bottom: 0; }
+
+.video-wrapper {
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 255, 136, 0.2);
+}
+
+.video-wrapper video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.audio-player {
+  width: 100%;
+  margin-top: 5px;
+}
+
+.audio-section .label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #00ff88;
+  font-family: 'Orbitron', monospace;
+  font-size: 0.85em;
+  margin-bottom: 12px;
+  letter-spacing: 1px;
+}
+
+.label::before {
+  content: '\25B6';
+  font-size: 12px;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* TEAM */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.team-card {
+  background: rgba(10, 15, 25, 0.85);
+  border: 1px solid rgba(0, 255, 136, 0.12);
+  border-radius: 12px;
+  padding: 25px 20px;
+  text-align: center;
+  transition: all 0.3s;
+}
+
+.team-card:hover {
+  border-color: rgba(0, 255, 136, 0.4);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(0, 255, 136, 0.08);
+}
+
+.team-card img {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  margin-bottom: 15px;
+  border: 2px solid rgba(0, 255, 136, 0.3);
+  object-fit: cover;
+}
+
+.team-card h3 {
+  font-family: 'Orbitron', monospace;
+  font-size: 0.75em;
+  color: #00ff88;
+  margin-bottom: 4px;
+  letter-spacing: 1px;
+}
+
+.team-card p {
+  font-size: 0.85em;
+  color: #6b7c93;
+}
+
+.footer {
+  text-align: center;
+  padding: 30px 0;
+  color: #2d3748;
+  font-size: 0.85em;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 600px) {
+  h1 { font-size: 1.5em; }
+  .container { padding: 20px 15px; }
+  .content-section { padding: 20px; }
+  .nav-btn { padding: 12px 16px; font-size: 0.75em; }
+  .team-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+<div class="scanline"></div>
+
+<div class="container">
+
+  <!-- NAV -->
+  <nav class="nav">
+    <button class="nav-btn active" data-page="inicio">Inicio</button>
+    <button class="nav-btn" data-page="integrantes">Integrantes</button>
+  </nav>
+
+  <!-- PAGE: INICIO -->
+  <div class="page active" id="page-inicio">
+    <header class="header">
+      <img src="ufo-header.svg" alt="UFO" class="header-img">
+      <span class="ufo-icon">🛸</span>
+      <h1>Ancient Aliens</h1>
+      <p class="subtitle">Evidencia Bíblica de Contacto Extraterrestre</p>
+      <div class="glow-line"></div>
+    </header>
+
+    <section class="content-section">
+      <div class="source-note">
+        Fuente del video original:
+        <a href="https://www.youtube.com/watch?v=jMPFd8k7jGo" target="_blank" rel="noopener">
+          youtube.com/watch?v=jMPFd8k7jGo
+        </a>
+        — History Channel (Temporada 17)
+      </div>
+
+      <h2>La Conexión Extraterrestre en los Textos Antiguos</h2>
+      <p>
+        A lo largo de la historia, la humanidad ha mirado al cielo en busca de respuestas.
+        Pero ¿y si algunas de esas respuestas ya están escritas en nuestros textos más sagrados?
+        La teoría de los antiguos astronautas sugiere que seres de otros mundos visitaron la Tierra
+        en tiempos remotos e interactuaron con civilizaciones tempranas, dejando huellas imborrables
+        en nuestra cultura, religión y ADN.
+      </p>
+      <p>
+        Desde los Anunnaki sumerios hasta el Jardín del Edén, pasando por la serpiente emplumada
+        Kukulkán de los mayas, los relatos de dioses descendiendo del cielo se repiten en todas
+        las culturas del mundo. La interpretación de estos textos bajo una luz no religiosa abre
+        preguntas fascinantes: ¿fueron estos "dioses" en realidad visitantes extraterrestres?
+      </p>
+    </section>
+
+    <section class="content-section">
+      <h2>El Video</h2>
+      <div class="video-wrapper">
+        <video controls preload="metadata" poster="cover_ufo.png">
+          <source src="Ancient Aliens： Biblical Proof of Alien Contact (Season 17).mp4" type="video/mp4">
+          Tu navegador no soporta el elemento de video.
+        </video>
+      </div>
+    </section>
+
+    <section class="content-section audio-section">
+      <h2>Audio — Subtítulos en Español</h2>
+      <span class="label">Reproducir narración</span>
+      <audio class="audio-player" controls preload="metadata">
+        <source src="subtitulo_espanol.mp3" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+      </audio>
+    </section>
+
+    <section class="content-section">
+      <h2>Manipulación Genética en el Edén</h2>
+      <p>
+        Según la tradición kabbalística, Adán no fue el primer humano, sino el primero en recibir
+        conciencia plena. La serpiente del Edén —identificada por autores como Zecharia Sitchin
+        con el dios sumerio Enki— habría alterado el ADN humano para activar capacidades superiores.
+        Este "salto evolutivo" provocado desde fuera resuena con la hipótesis de la panspermia
+        dirigida y la intervención extraterrestre en nuestra evolución.
+      </p>
+      <p>
+        Las similitudes entre los mitos de creación de sumerios, mayas y chinos refuerzan la idea
+        de que la humanidad experimentó un despertar repentino, probablemente inducido por una
+        inteligencia externa que compartió conocimiento y tecnología con nuestras civilizaciones
+        nacientes.
+      </p>
+    </section>
+  </div>
+
+  <!-- PAGE: INTEGRANTES -->
+  <div class="page" id="page-integrantes">
+    <header class="header">
+      <span class="ufo-icon">🛸</span>
+      <h1>Investigadores</h1>
+      <p class="subtitle">Equipo de Estudio de Antiguos Astronautas</p>
+      <div class="glow-line"></div>
+    </header>
+
+    <div class="team-grid">
+      <div class="team-card">
+        <img src="avatar-daniel.svg" alt="Daniel Broncano">
+        <h3>Daniel Alonso Valerio Broncano</h3>
+        <p>Especialista en textos antiguos y simbología extraterrestre</p>
+      </div>
+      <div class="team-card">
+        <img src="avatar-ibar.svg" alt="Ibar Desulovich">
+        <h3>Ibar Ivan Prieto Desulovich</h3>
+        <p>Investigador de evidencia arqueológica y ovnilogía</p>
+      </div>
+      <div class="team-card">
+        <img src="avatar-hector.svg" alt="Hector Salvatierra">
+        <h3>Hector Eduardo Salvatierra Valle</h3>
+        <p>Analista de patrones culturales y mitología comparada</p>
+      </div>
+      <div class="team-card">
+        <img src="avatar-julio.svg" alt="Julio Pantoja">
+        <h3>Julio Gerardo Pantoja Claudio</h3>
+        <p>Coordinador de documentación y archivos históricos</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <span>✦ BASADO EN LA TEORÍA DE LOS ANTIGUOS ASTRONAUTAS ✦</span>
+  </footer>
+</div>
+
+<script>
+(function() {
+  const container = document.getElementById('stars');
+  const count = 200;
+  for (let i = 0; i < count; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    star.style.left = Math.random() * 100 + '%';
+    star.style.top = Math.random() * 100 + '%';
+    star.style.setProperty('--duration', (1.5 + Math.random() * 3) + 's');
+    star.style.animationDelay = Math.random() * 3 + 's';
+    star.style.width = star.style.height = (1 + Math.random() * 2) + 'px';
+    container.appendChild(star);
+  }
+
+  const navBtns = document.querySelectorAll('.nav-btn');
+  navBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      navBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + btn.dataset.page).classList.add('active');
+    });
+  });
+})();
+</script>
+</body>
+</html>
