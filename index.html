@@ -42,12 +42,17 @@ body::before {
   width: 2px; height: 2px;
   background: #fff;
   border-radius: 50%;
-  animation: twinkle var(--duration) ease-in-out infinite alternate;
 }
 
 @keyframes twinkle {
-  0% { opacity: 0.2; transform: scale(0.8); }
-  100% { opacity: 1; transform: scale(1.2); }
+  0% { opacity: 0.1; }
+  100% { opacity: 1; }
+}
+
+@keyframes drift {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(var(--dx), var(--dy)); }
+  100% { transform: translate(calc(var(--dx) * -0.3), calc(var(--dy) * 0.5)); }
 }
 
 .scanline {
@@ -136,7 +141,7 @@ body::before {
 
 h1 {
   font-family: 'Orbitron', monospace;
-  font-size: 2.2em;
+  font-size: 2.8em;
   font-weight: 900;
   text-transform: uppercase;
   background: linear-gradient(135deg, #00ff88, #00d4ff, #a855f7);
@@ -145,6 +150,38 @@ h1 {
   background-clip: text;
   letter-spacing: 4px;
   margin-bottom: 10px;
+}
+
+.typewriter {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  width: 0;
+  vertical-align: bottom;
+}
+
+.typewriter-title {
+  border-right: 3px solid #00ff88;
+  animation: type-14 5s steps(14) infinite, blink 0.8s step-end infinite;
+}
+
+.typewriter-subtitle {
+  border-right: 2px solid #00ff88;
+  animation: type-43 12s steps(43) infinite, blink 0.8s step-end infinite;
+}
+
+@keyframes type-14 {
+  0% { width: 0; }
+  100% { width: 14ch; }
+}
+
+@keyframes type-43 {
+  0% { width: 0; }
+  100% { width: 43ch; }
+}
+
+@keyframes blink {
+  50% { border-color: transparent; }
 }
 
 .subtitle {
@@ -331,17 +368,16 @@ h2 {
       <img src="ufo-header.svg" alt="UFO" class="header-img">
       <span class="ufo-icon">🛸</span>
       <h1>Ancient Aliens</h1>
-      <p class="subtitle">Evidencia Bíblica de Contacto Extraterrestre</p>
+      <p class="subtitle"><span class="typewriter typewriter-subtitle">Evidencia Bíblica de Contacto Extraterrestre</span></p>
       <div class="glow-line"></div>
     </header>
 
     <section class="content-section">
       <div class="source-note">
-        Fuente del video original:
-        <a href="https://www.youtube.com/watch?v=jMPFd8k7jGo" target="_blank" rel="noopener">
-          youtube.com/watch?v=jMPFd8k7jGo
+        Pagina web como inspiración:
+        <a href="https://www.whitehouse.gov/aliens/" target="_blank" rel="noopener">
+          whitehouse.gov/aliens
         </a>
-        — History Channel (Temporada 17)
       </div>
 
       <h2>La Conexión Extraterrestre en los Textos Antiguos</h2>
@@ -444,8 +480,9 @@ h2 {
     star.className = 'star';
     star.style.left = Math.random() * 100 + '%';
     star.style.top = Math.random() * 100 + '%';
-    star.style.setProperty('--duration', (1.5 + Math.random() * 3) + 's');
-    star.style.animationDelay = Math.random() * 3 + 's';
+    star.style.setProperty('--dx', (Math.random() * 80 - 40) + 'px');
+    star.style.setProperty('--dy', (Math.random() * 80 - 40) + 'px');
+    star.style.animation = `twinkle ${1.5 + Math.random() * 3}s ease-in-out ${Math.random() * 3}s infinite alternate, drift ${6 + Math.random() * 8}s ease-in-out ${Math.random() * 4}s infinite`;
     star.style.width = star.style.height = (1 + Math.random() * 2) + 'px';
     container.appendChild(star);
   }
